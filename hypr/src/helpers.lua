@@ -99,22 +99,22 @@ function H.smart_focus(args) return function()
     local direction
     local relative
     if args.direction then direction = args.direction else return end
-    if args.relative then relative = args.direction else relative = true end
+    if args.relative == true then relative = args.relative else relative = false end
     local current_window = hl.get_active_window()
     local current_workspace = get_current_or_special_workspace()
     if current_workspace == nil then return end
     if current_workspace.tiled_layout == "scrolling" then
         hl.dispatch(hl.dsp.layout("focus " .. direction))
-    else
-        hl.dispatch(hl.dsp.focus({ direction = direction }))
-    end
-    if current_workspace.tiled_layout == "scrolling" then
         local target_workspace
         if relative then target_workspace = { u = "r-1", d = "r+1" }
                     else target_workspace = { u = "e-1", d = "e+1" } end
         if current_window == hl.get_active_window() then
+            local target_monitor = { ["l"] = "left", ["r"] = "right" }
             if contains({ "u", "d" }, direction) then hl.dispatch(hl.dsp.focus({ workspace = target_workspace[direction] })) end
+            if contains({ "l", "r" }, direction) then hl.dispatch(hl.dsp.focus({ monitor = target_monitor[direction] })) end
         end
+    else
+        hl.dispatch(hl.dsp.focus({ direction = direction }))
     end
 end end
 

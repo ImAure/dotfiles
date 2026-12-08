@@ -62,8 +62,8 @@ BINDS = {
             I = FREE,
             O = { action = toggle_overview },
             P = FREE, -- pin?
-            BRACKETLEFT = { action = hl.dsp.focus({ monitor = "-1" })},
-            BRACKETRIGHT = { action = hl.dsp.focus({ monitor = "+1" })},
+            BRACKETLEFT = { action = hl.dsp.focus({ monitor = "left" })},
+            BRACKETRIGHT = { action = hl.dsp.focus({ monitor = "right" })},
             BACKSLASH = { action = hl.dsp.workspace.toggle_special() },
 
             H = { action = H.smart_focus({ direction = "l" }),                  options = { repeating = true } },
