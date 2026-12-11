@@ -15,6 +15,7 @@ hl.on("hyprland.start", function()
         "sunsetr",
         "hypridle",
         "swayosd-server",
+        "battery-monitor",
         "emacs --daemon"
     }) do
         hl.exec_cmd(command)

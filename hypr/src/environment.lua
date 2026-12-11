@@ -32,12 +32,14 @@ local VARIABLES = {
     GRADLE_USER_HOME = xdg_data .. "/gradle",
     _JAVA_OPTIONS = "-Djava.util.prefs.userRoot=" .. xdg_config .. "/java",
     TEXMFVAR = xdg_cache .. "/texlive/texmf-var",
+    TEXMFHOME = xdg_data .. "/texmf",
     PYTHON_HISTORY = xdg_state .. "/python_history",
 
     -- Sistema, Shell & UI (xdg-ninja)
     GTK2_RC_FILES = xdg_config .. "/gtk-2.0/gtkrc",
     GNUPGHOME = xdg_data .. "/gnupg",
     HISTFILE = xdg_state .. "/bash/history",
+
 }
 
 H.set_environment_variables(VARIABLES)
