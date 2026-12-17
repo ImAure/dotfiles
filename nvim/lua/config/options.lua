@@ -28,3 +28,5 @@ vim.filetype.add {
         ['%.yuck'] = 'lisp',
     },
 }
+
+vim.opt.colorcolumn = "80,100"
